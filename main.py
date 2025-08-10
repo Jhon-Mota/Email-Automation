@@ -22,9 +22,19 @@ msg.set_content(body)
 mime_type, _ = mimetypes.guess_type(arquive)
 mime_type, mime_subtype = mime_type.split('/')
 
-with open(arquive, "rb") as file:
-    msg.add_attachment(file.read(), maintype = mime_type, subtype = mime_subtype, filename = arquive)
+try:
+    with open(arquive, "rb") as file:
+        msg.add_attachment(file.read(), maintype = mime_type, subtype = mime_subtype, filename = arquive)
 
-with smtplib.SMTP_SSL("smtp.gmail.com", 465) as email:
-    email.login(recipient, password)
-    email.send_message(msg)
+except Exception as e:
+    print("An error occurred.")
+    print(e)
+
+try:
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as email:
+        email.login(recipient, password)
+        email.send_message(msg)
+
+except Exception as e:
+    print("An error has occurred. Please, try again later.")
+    print(e)
